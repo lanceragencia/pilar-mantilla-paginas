@@ -4,7 +4,7 @@ Páginas de Pilar Mantilla publicadas con GitHub Pages. GoHighLevel carga cada p
 
 | Carpeta | Página |
 |---|---|
-| `recursos/` | Recursos de la Lista Cero. Una sola página de GHL (`/recursos`); cada recurso sale con `?r=constructora`, `?r=credito`, `?r=arriendo` o `?r=renta`. Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/cargar.js`. |
+| `recursos/` | Recursos de la Lista Cero. Una sola página de GHL (`/recursos-page`); cada recurso sale con `?r=constructora`, `?r=credito`, `?r=arriendo` o `?r=renta`. Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/cargar.js`. |
 | `webinar/` | Landing del webinar grabado de la Lista Cero. Links, video, foto y testimonios se cambian en `webinar/cargar.js` (bloque CONFIG); el texto y el diseño, en `webinar/contenido.html`. |
 
 ## Cómo va en GoHighLevel
@@ -28,7 +28,7 @@ Vista previa: https://lanceragencia.github.io/pilar-mantilla-paginas/webinar/
 
 ## Recursos en GoHighLevel
 
-Página `pilarmantilla.com/recursos`, con el píxel, y un elemento de Código personalizado con:
+Página `pilarmantilla.com/recursos-page` (links: `pilarmantilla.com/recursos-page?r=credito`, etc.), con el píxel, y un elemento de Código personalizado con:
 
 ```html
 <div id="pm-recursos"></div>
