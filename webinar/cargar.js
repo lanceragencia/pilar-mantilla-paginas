@@ -1,11 +1,11 @@
 /*
-  Landing del webinar \u00b7 Lista Cero \u00b7 Pilar Mantilla
-  Carga la p\u00e1gina desde GitHub dentro de la p\u00e1gina de GoHighLevel (sin iframe, para que el p\u00edxel vea los clics).
+  Landing del webinar · Lista Cero · Pilar Mantilla
+  Carga la página desde GitHub dentro de la página de GoHighLevel (sin iframe, para que el píxel vea los clics).
 
-  En GHL va un solo elemento "C\u00f3digo personalizado" con lo que est\u00e1 en README.md
+  En GHL va un solo elemento "Código personalizado" con lo que está en README.md
   (carga este archivo con ?v=hora para que cada cambio se vea de inmediato).
 
-  Si GitHub fallara, se queda visible el bot\u00f3n de respaldo del div.
+  Si GitHub fallara, se queda visible el botón de respaldo del div.
 */
 (function () {
   /* ======== CONFIG: cambia aquí y se aplica en toda la página ======== */
@@ -200,7 +200,7 @@
     fetch(BASE + 'contenido.html?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (html) { montar(c, html); })
-      .catch(function () { /* se queda el bot\u00f3n de respaldo */ });
+      .catch(function () { /* se queda el botón de respaldo */ });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
