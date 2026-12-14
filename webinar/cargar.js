@@ -2,9 +2,8 @@
   Landing del webinar · Lista Cero · Pilar Mantilla
   Carga la página desde GitHub dentro de la página de GoHighLevel (sin iframe, para que el píxel vea los clics).
 
-  En GHL va un solo elemento "Código personalizado" con esto:
-    <div id="pm-webinar"><a href="https://www.pilarmantilla.co/listacero">Quiero entrar a la Lista Cero</a></div>
-    <script src="https://lanceragencia.github.io/pilar-mantilla-paginas/webinar/cargar.js"></script>
+  En GHL va un solo elemento "Código personalizado" con lo que está en README.md
+  (carga este archivo con ?v=hora para que cada cambio se vea de inmediato).
 
   Si GitHub fallara, se queda visible el botón de respaldo del div.
 */
@@ -178,9 +177,8 @@
     var c = contenedor();
     var respaldo = c.querySelector('a');
     if (respaldo) respaldo.href = linkListaCero();
-    // cambia cada 5 minutos para que los cambios se vean pronto sin perder la caché
-    var v = Math.floor(Date.now() / 300000);
-    fetch(BASE + 'contenido.html?v=' + v, { cache: 'no-cache' })
+    // siempre la última versión publicada
+    fetch(BASE + 'contenido.html?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (html) { montar(c, html); })
       .catch(function () { /* se queda el botón de respaldo */ });

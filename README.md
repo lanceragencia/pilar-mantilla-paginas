@@ -12,7 +12,9 @@ En la página de GHL (con el dominio y el píxel), un solo elemento **Código pe
 
 ```html
 <div id="pm-webinar"><a href="https://www.pilarmantilla.co/listacero">Quiero entrar a la Lista Cero</a></div>
-<script src="https://lanceragencia.github.io/pilar-mantilla-paginas/webinar/cargar.js"></script>
+<script>
+(function(){var s=document.createElement('script');s.src='https://lanceragencia.github.io/pilar-mantilla-paginas/webinar/cargar.js?v='+Date.now();document.getElementById('pm-webinar').insertAdjacentElement('afterend',s);})();
+</script>
 ```
 
 La sección y la fila de GHL van en "Full width", con padding 0 y fondo blanco. Si GitHub fallara, queda visible el botón de respaldo.
