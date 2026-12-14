@@ -1,0 +1,156 @@
+<!--
+  Landing del webinar grabado · Lista Cero · Pilar Mantilla
+  Este archivo es solo el contenido. Lo carga cargar.js dentro de la página de GoHighLevel.
+  Los links, el video y la foto se cambian en cargar.js (bloque CONFIG), no aquí.
+-->
+<style>
+#pmw{--oro:#b8913a;--oro2:#d8b765;--oroc:#f6efdf;--crema:#fbf8f1;--tinta:#141414;--gris:#5c5a55;--linea:#e7dfcd;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);background:#fff;
+  width:100vw;margin-left:calc(50% - 50vw);line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}
+#pmw *,#pmw *::before,#pmw *::after{box-sizing:border-box}
+#pmw h1,#pmw h2,#pmw h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.15;margin:0;color:var(--tinta)}
+#pmw p{margin:0}
+#pmw .cont{max-width:1080px;margin:0 auto;padding:0 22px}
+#pmw .estrecho{max-width:760px}
+#pmw .sec{padding:64px 0}
+#pmw .crema{background:var(--crema)}
+#pmw .etiqueta{display:inline-block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--oro);
+  border:1px solid var(--oro2);border-radius:999px;padding:7px 16px;background:#fff}
+#pmw .hero{text-align:center;padding:44px 0 56px;background:linear-gradient(180deg,var(--oroc) 0%,#fff 70%)}
+#pmw .para{margin:22px auto 12px;font-size:16px;color:var(--gris);max-width:620px}
+#pmw .hero h1{font-size:clamp(30px,5.6vw,54px);max-width:900px;margin:0 auto}
+#pmw .hero h1 em{font-style:normal;color:var(--oro)}
+#pmw .sub{margin:18px auto 30px;font-size:clamp(16px,2.2vw,19px);max-width:680px;color:#33312d}
+#pmw .video{position:relative;max-width:880px;margin:0 auto;border-radius:14px;overflow:hidden;background:#111;
+  box-shadow:0 18px 50px rgba(60,45,10,.18),0 0 0 1px var(--linea);aspect-ratio:16/9}
+#pmw .video video{display:block;width:100%;height:100%;object-fit:cover;background:#111}
+#pmw .video .falta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d9d2c2;font-size:14px;padding:20px;text-align:center}
+#pmw .cta-bloque{margin-top:30px;text-align:center}
+#pmw .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;cursor:pointer;
+  font-weight:700;font-size:17px;letter-spacing:.01em;color:#1a1408;padding:18px 34px;border-radius:12px;border:0;
+  background:linear-gradient(180deg,var(--oro2),var(--oro));box-shadow:0 10px 24px rgba(184,145,58,.35);transition:transform .15s,box-shadow .15s;max-width:100%}
+#pmw .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(184,145,58,.45)}
+#pmw .btn svg{flex:none}
+#pmw .nota{margin-top:12px;font-size:14px;color:var(--gris)}
+#pmw .titulo-sec{text-align:center;margin-bottom:34px}
+#pmw .titulo-sec h2{font-size:clamp(26px,3.8vw,36px)}
+#pmw .titulo-sec .raya{width:56px;height:2px;background:var(--oro);margin:16px auto 0}
+#pmw .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#pmw .tarjeta{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:26px 22px}
+#pmw .num{font-family:'Playfair Display',Georgia,serif;font-size:34px;color:var(--oro);line-height:1;margin-bottom:12px}
+#pmw .tarjeta p{font-size:16.5px}
+#pmw .lista{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#pmw .lista li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:18px 20px;font-size:16.5px}
+#pmw .check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--oroc);border:1px solid var(--oro2);display:flex;align-items:center;justify-content:center;margin-top:1px}
+#pmw .cierre{margin-top:26px;text-align:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(18px,2.4vw,22px);color:#2a2721}
+#pmw .cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+#pmw .cifra b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,6vw,56px);color:var(--oro);font-weight:600;line-height:1}
+#pmw .cifra span{display:block;margin-top:8px;font-size:15px;color:var(--gris);text-transform:uppercase;letter-spacing:.08em}
+#pmw .testimonios{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+#pmw .testimonios:empty{display:none}
+#pmw .testi{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px;text-align:center}
+#pmw .testi img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--oro2);margin:0 auto 12px;display:block}
+#pmw .testi q{display:block;font-size:15px;font-style:italic;color:#2a2721}
+#pmw .testi small{display:block;margin-top:10px;font-size:13px;color:var(--gris)}
+#pmw .pilar{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center}
+#pmw .pilar.sinfoto{grid-template-columns:1fr;text-align:center}
+#pmw .pilar.sinfoto .foto{display:none}
+#pmw .pilar .foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1px var(--linea),12px 12px 0 var(--oroc)}
+#pmw .pilar h2{font-size:clamp(28px,4vw,38px);margin-bottom:16px}
+#pmw .pilar p{font-size:18px;color:#2a2721}
+#pmw .pilar p.nota{font-size:14px;color:var(--gris)}
+#pmw .pilar .firma{margin-top:16px;font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--oro)}
+#pmw .pie{padding:26px 0;text-align:center;font-size:13px;color:var(--gris);border-top:1px solid var(--linea)}
+@media (max-width:860px){
+  #pmw .grid3,#pmw .cifras{grid-template-columns:1fr}
+  #pmw .testimonios{grid-template-columns:repeat(2,1fr)}
+  #pmw .pilar{grid-template-columns:1fr;text-align:center}
+  #pmw .pilar .foto{max-width:300px;margin:0 auto}
+  #pmw .sec{padding:48px 0}
+}
+@media (max-width:480px){
+  #pmw .testimonios{grid-template-columns:1fr}
+  #pmw .btn{width:100%;padding:17px 18px;font-size:16px}
+  #pmw .hero{padding-top:30px}
+  #pmw .video{border-radius:10px;margin:0 -6px}
+}
+</style>
+
+<div id="pmw">
+  <!-- ARRIBA -->
+  <section class="hero">
+    <div class="cont">
+      <span class="etiqueta">Clase gratuita · 9 minutos · Pilar Mantilla</span>
+      <p class="para">Si quieres comprar apartamento sobre planos en Pamplona, para vivir o para invertir</p>
+      <h1>Antes de pagar un peso sobre planos, <em>verifica la constructora.</em></h1>
+      <p class="sub">En 9 minutos te muestro los 7 filtros que aplico antes de invertir un solo peso, y lo que casi nadie en construcción te dice.</p>
+      <div class="video" data-pm="video"><div class="falta">El video se carga aquí</div></div>
+      <div class="cta-bloque">
+        <a class="btn" data-pm="cta" href="#">Quiero entrar a la Lista Cero
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="nota">Gratis y sin compromiso de compra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EN ESTE VIDEO VAS A VER -->
+  <section class="sec">
+    <div class="cont">
+      <div class="titulo-sec"><h2>En este video vas a ver</h2><div class="raya"></div></div>
+      <div class="grid3">
+        <div class="tarjeta"><div class="num">01</div><p>Por qué Pamplona, con datos y su fuente.</p></div>
+        <div class="tarjeta"><div class="num">02</div><p>Los 7 filtros que reviso antes de invertir en un proyecto.</p></div>
+        <div class="tarjeta"><div class="num">03</div><p>Qué pasa cuando una obra se retrasa, y por qué te lo digo desde el principio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTA CERO -->
+  <section class="sec crema">
+    <div class="cont estrecho">
+      <div class="titulo-sec"><h2>Lista Cero: lo que recibes</h2><div class="raya"></div></div>
+      <ul class="lista">
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8913a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Te enteras de cada proyecto antes del lanzamiento público.</li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8913a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>El análisis CÍRCULO de cada proyecto, con números reales.</li>
+        <li><span class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8913a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Contenido para fortalecer tu mentalidad de inversión.</li>
+      </ul>
+      <p class="cierre">“Es para personas que quieren invertir bien, con información, y con alguien que les cumpla.”</p>
+      <div class="cta-bloque">
+        <a class="btn" data-pm="cta" href="#">Quiero entrar a la Lista Cero</a>
+        <p class="nota">Gratis y sin compromiso de compra.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRUEBA -->
+  <section class="sec">
+    <div class="cont">
+      <div class="cifras">
+        <div class="cifra"><b>11</b><span>años de experiencia</span></div>
+        <div class="cifra"><b>11</b><span>proyectos</span></div>
+        <div class="cifra"><b>+300</b><span>unidades entregadas</span></div>
+      </div>
+      <div class="testimonios" data-pm="testimonios"></div>
+    </div>
+  </section>
+
+  <!-- SOY PILAR -->
+  <section class="sec crema">
+    <div class="cont">
+      <div class="pilar sinfoto" data-pm="pilar">
+        <div class="foto"><img data-pm="foto" alt="Pilar Mantilla" loading="lazy"></div>
+        <div>
+          <h2>Soy Pilar</h2>
+          <p>Crecí entre la arena: mi papá es constructor y mi familia son maestros de construcción. No te hablo de invertir desde la teoría. Yo soy inversionista.</p>
+          <p class="firma">Pilar Mantilla</p>
+          <div class="cta-bloque" style="text-align:inherit">
+            <a class="btn" data-pm="cta" href="#">Quiero entrar a la Lista Cero</a>
+            <p class="nota">Gratis y sin compromiso de compra.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">© Pilar Mantilla · Pamplona, Norte de Santander</footer>
+</div>
