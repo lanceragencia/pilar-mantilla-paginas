@@ -1,11 +1,11 @@
 /*
-  Landing del webinar · Lista Cero · Pilar Mantilla
-  Carga la página desde GitHub dentro de la página de GoHighLevel (sin iframe, para que el píxel vea los clics).
+  Landing del webinar \u00b7 Lista Cero \u00b7 Pilar Mantilla
+  Carga la p\u00e1gina desde GitHub dentro de la p\u00e1gina de GoHighLevel (sin iframe, para que el p\u00edxel vea los clics).
 
-  En GHL va un solo elemento "Código personalizado" con lo que está en README.md
+  En GHL va un solo elemento "C\u00f3digo personalizado" con lo que est\u00e1 en README.md
   (carga este archivo con ?v=hora para que cada cambio se vea de inmediato).
 
-  Si GitHub fallara, se queda visible el botón de respaldo del div.
+  Si GitHub fallara, se queda visible el bot\u00f3n de respaldo del div.
 */
 (function () {
   /* ======== CONFIG: cambia aquí y se aplica en toda la página ======== */
@@ -24,7 +24,9 @@
     // Segundos desde el inicio (ej. 510 = 8:30, cuando Pilar hace el llamado). null = 20 segundos antes del final.
     BOTON_DESDE_SEG: null,
     // true = los botones se esconden hasta ese punto (solo con el MP4).
-    BLOQUEAR_HASTA_FINAL: true,
+    BLOQUEAR_HASTA_FINAL: false,
+    // true = al pausar sale un aviso para que reanude la clase.
+    AVISO_PAUSA: true,
     // true = no se puede adelantar más allá de lo que ya vio (sí puede devolverse).
     NO_ADELANTAR: true,
     // Eventos del píxel de Meta (el píxel se instala en GHL, no aquí)
@@ -116,6 +118,14 @@
       '<button type="button" class="otra">Ver de nuevo</button>';
     fin.querySelector('.otra').addEventListener('click', function () { fin.classList.remove('ver'); v.currentTime = 0; v.play(); });
 
+    // Aviso al pausar
+    var pausa = document.createElement('div');
+    pausa.className = 'fin pausa';
+    pausa.innerHTML = '<span class="alerta">Atenci\u00f3n</span>' +
+      '<p>Esta oportunidad puede desaparecer si cierras esta p\u00e1gina.</p>' +
+      '<button type="button" class="btn">Reanudar la clase</button>';
+    pausa.querySelector('button').addEventListener('click', function () { pausa.classList.remove('ver'); v.play(); });
+
     // Hasta dónde ha visto (se recuerda si vuelve a entrar)
     var maxVisto = parseFloat(leer('visto')) || 0, ultimoGuardado = 0;
     if (CONFIG.BLOQUEAR_HASTA_FINAL && leer('listo') !== '1') raiz.classList.add('bloqueado');
@@ -126,7 +136,11 @@
     }
 
     var jugo = false, hitos = {}, corrigiendo = false;
-    v.addEventListener('play', function () { fin.classList.remove('ver'); if (!jugo) { jugo = true; px(CONFIG.EVENTO_PLAY); } });
+    v.addEventListener('pause', function () {
+      if (!CONFIG.AVISO_PAUSA || v.ended || v.seeking || v.currentTime < 1 || (v.duration && v.duration - v.currentTime < 1)) return;
+      pausa.classList.add('ver');
+    });
+    v.addEventListener('play', function () { pausa.classList.remove('ver'); fin.classList.remove('ver'); if (!jugo) { jugo = true; px(CONFIG.EVENTO_PLAY); } });
     v.addEventListener('timeupdate', function () {
       if (!v.duration) return;
       if (!v.seeking && v.currentTime <= maxVisto + 2) maxVisto = Math.max(maxVisto, v.currentTime);
@@ -143,9 +157,9 @@
         if (v.currentTime > maxVisto + 1) { corrigiendo = true; v.currentTime = maxVisto; }
       });
     }
-    v.addEventListener('ended', function () { desbloquear(raiz, true); fin.classList.add('ver'); });
+    v.addEventListener('ended', function () { pausa.classList.remove('ver'); desbloquear(raiz, true); fin.classList.add('ver'); });
 
-    caja.innerHTML = ''; caja.appendChild(v); caja.appendChild(fin);
+    caja.innerHTML = ''; caja.appendChild(v); caja.appendChild(fin); caja.appendChild(pausa);
   }
 
   function montarTestimonios(raiz) {
@@ -186,7 +200,7 @@
     fetch(BASE + 'contenido.html?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (html) { montar(c, html); })
-      .catch(function () { /* se queda el botón de respaldo */ });
+      .catch(function () { /* se queda el bot\u00f3n de respaldo */ });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
