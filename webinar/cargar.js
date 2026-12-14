@@ -13,7 +13,7 @@
   var CONFIG = {
     LISTA_CERO_URL: 'https://www.pilarmantilla.co/listacero',
     // Link MP4 de la multimedia de GHL (o un link de YouTube mientras tanto). Vacío = recuadro de espera.
-    VIDEO_URL: '',
+    VIDEO_URL: 'https://files.leadconnectorhq.com/file/6b1f91f691afa8343543504b/webinar-invierte-en-pamplona-retocado-final.mp4',
     // Imagen de portada del video antes de darle play (opcional).
     VIDEO_POSTER: '',
     // Foto de Pilar para "Soy Pilar" (opcional; sin foto la sección se centra).
