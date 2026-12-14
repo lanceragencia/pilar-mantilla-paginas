@@ -4,6 +4,7 @@ Páginas de Pilar Mantilla publicadas con GitHub Pages. GoHighLevel carga cada p
 
 | Carpeta | Página |
 |---|---|
+| `recursos/` | Recursos de la Lista Cero. Una sola página de GHL (`/recursos`); cada recurso sale con `?r=constructora`, `?r=credito`, `?r=arriendo` o `?r=renta`. Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/cargar.js`. |
 | `webinar/` | Landing del webinar grabado de la Lista Cero. Links, video, foto y testimonios se cambian en `webinar/cargar.js` (bloque CONFIG); el texto y el diseño, en `webinar/contenido.html`. |
 
 ## Cómo va en GoHighLevel
@@ -24,3 +25,18 @@ Eventos del píxel: `ClicListaCero` (clic en cualquier botón), `PlayWebinar`, `
 Con el MP4, los botones aparecen al llegar a `BOTON_DESDE_SEG` (o 20 segundos antes del final) y el video no deja adelantar más allá de lo visto. Se apagan con `BLOQUEAR_HASTA_FINAL` y `NO_ADELANTAR` en `cargar.js`.
 
 Vista previa: https://lanceragencia.github.io/pilar-mantilla-paginas/webinar/
+
+## Recursos en GoHighLevel
+
+Página `pilarmantilla.com/recursos`, con el píxel, y un elemento de Código personalizado con:
+
+```html
+<div id="pm-recursos"></div>
+<script>
+(function(){var s=document.createElement('script');s.src='https://lanceragencia.github.io/pilar-mantilla-paginas/recursos/cargar.js?v='+Date.now();document.getElementById('pm-recursos').insertAdjacentElement('afterend',s);})();
+</script>
+```
+
+Eventos del píxel (todos con el parámetro `recurso`): `VerRecurso`, `UsoRecurso`, `UsoCalculadora`, `CompletoLista`, `ClicListaCero`, `ClicWebinar`.
+
+Vista previa: https://lanceragencia.github.io/pilar-mantilla-paginas/recursos/?r=renta

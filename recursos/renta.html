@@ -1,0 +1,33 @@
+<div data-recurso="renta" data-titulo="La cuenta de renta de un apartaestudio en Pamplona" data-frase="En mi Lista Cero recibes los números de cada proyecto (renta esperada, utilidad y liquidez) antes del lanzamiento público.">
+  <section class="hero"><div class="cont">
+    <span class="etiqueta">Recurso gratuito · Pilar Mantilla</span>
+    <h1>La cuenta de renta de un apartaestudio en Pamplona</h1>
+    <p class="sub">Con el ejemplo que yo uso. Cambia los números y haz la tuya.</p>
+  </div></section>
+  <section class="sec"><div class="cont pila" data-widget="renta">
+    <div class="grid2">
+      <div><label class="campo">Precio del apartamento</label><div class="entrada"><span>$</span><input inputmode="numeric" data-in="precio" value="120.000.000"><span>COP</span></div></div>
+      <div><label class="campo">Arriendo al mes</label><div class="entrada"><span>$</span><input inputmode="numeric" data-in="arriendo" value="800.000"><span>COP</span></div></div>
+    </div>
+    <div class="vs">
+      <div class="tarjeta"><span class="nota">1. Renta al año</span><b data-out="anual"></b></div>
+      <div class="tarjeta"><span class="nota">2. Renta sobre el precio, antes de gastos</span><b data-out="bruta"></b></div>
+    </div>
+    <div class="tarjeta pila">
+      <label class="campo" style="margin:0">3. Lo que hay que restarle <span class="nota">(pon tus números)</span></label>
+      <div class="grid2">
+        <div><label class="campo">Administración al mes</label><div class="entrada"><span>$</span><input inputmode="numeric" data-in="admin" placeholder="0"><span>COP</span></div></div>
+        <div><label class="campo">Meses sin arrendar al año</label><div class="entrada"><input inputmode="numeric" data-in="vacios" placeholder="0"><span>meses</span></div></div>
+        <div><label class="campo">Mantenimiento al año</label><div class="entrada"><span>$</span><input inputmode="numeric" data-in="mant" placeholder="0"><span>COP</span></div></div>
+        <div><label class="campo">Impuesto predial al año</label><div class="entrada"><span>$</span><input inputmode="numeric" data-in="predial" placeholder="0"><span>COP</span></div></div>
+        <div><label class="campo">Comisión de quien lo administra</label><div class="entrada"><input inputmode="decimal" data-in="comision" placeholder="0"><span>%</span></div></div>
+      </div>
+    </div>
+    <div class="resultado">
+      <p class="nota">Renta neta al año</p>
+      <div class="grande" data-out="neta"></div>
+      <p class="nota" data-out="netaPct"></p>
+    </div>
+    <p class="fuente">Fuente: cálculo de Pilar para un apartaestudio de 120 millones arrendado en 800.000 COP (20 nov 2026). Cada proyecto tiene sus propios números.</p>
+  </div></section>
+</div>
