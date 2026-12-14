@@ -86,6 +86,22 @@
     calc();
   }
 
+  function capacidad(w) {
+    var i = w.querySelector('[data-in="ingresos"]'), o = w.querySelector('[data-out="cuotaMax"]');
+    formatear(i);
+    function calc() { o.textContent = cop(num(i) * 0.4); }
+    i.addEventListener('input', function () { pxUnaVez('UsoCalculadora'); calc(); });
+    calc();
+  }
+
+  function masRecursos() {
+    var otros = Object.keys(CONFIG.RECURSOS).filter(function (k) { return k !== recurso; });
+    if (!otros.length) return '';
+    return '<section class="sec"><div class="cont"><h2 style="text-align:center;font-size:clamp(24px,3.6vw,30px);margin-bottom:20px">Ver m\u00e1s recursos</h2><div class="pila indice">' +
+      otros.map(function (k) { return '<a class="tarjeta" data-pm="otro" data-r="' + k + '" href="' + location.pathname + '?r=' + k + '"><b>' + esc(CONFIG.RECURSOS[k]) + '</b> <span style="color:var(--oro)">\u2192</span></a>'; }).join('') +
+      '</div></div></section>';
+  }
+
   function renta(w) {
     var i = function (n) { return w.querySelector('[data-in="' + n + '"]'); }, o = function (n) { return w.querySelector('[data-out="' + n + '"]'); };
     ['precio', 'arriendo', 'admin', 'vacios', 'mant', 'predial', 'comision'].forEach(function (n) { formatear(i(n)); i(n).addEventListener('input', function () { pxUnaVez('UsoCalculadora'); calc(); }); });
@@ -104,11 +120,11 @@
   }
 
   /* ---- armado ---- */
-  function bloqueFinal(frase) {
+  function bloqueFinal(frase, extra) {
     return '<section class="sec crema"><div class="cont lc">' +
       '<h2>Lista Cero</h2><p class="frase">' + esc(frase) + '</p>' +
       '<a class="btn" data-pm="cta" href="' + esc(CONFIG.LISTA_CERO_URL) + '" target="_top">Quiero entrar a la Lista Cero</a>' +
-      '<p class="nota" style="margin-top:12px">Gratis y sin compromiso de compra.</p></div></section>' +
+      '<p class="nota" style="margin-top:12px">Gratis y sin compromiso de compra.</p></div></section>' + (extra || '') +
       '<footer class="pie">\u00bfQuieres ver la clase gratuita? <a href="' + esc(CONFIG.WEBINAR_URL) + '" target="_top" data-pm="webinar">M\u00edrala aqu\u00ed</a><br>\u00a9 Pilar Mantilla \u00b7 Pamplona, Norte de Santander</footer>';
   }
 
@@ -125,12 +141,14 @@
     var st = document.createElement('style'); st.textContent = css;
     raiz.innerHTML = html;
     var datos = raiz.firstElementChild && raiz.firstElementChild.getAttribute('data-frase') ? raiz.firstElementChild : null;
-    raiz.insertAdjacentHTML('beforeend', datos ? bloqueFinal(datos.getAttribute('data-frase')) : '<footer class="pie">\u00a9 Pilar Mantilla \u00b7 Pamplona, Norte de Santander</footer>');
+    raiz.insertAdjacentHTML('beforeend', datos ? bloqueFinal(datos.getAttribute('data-frase'), masRecursos()) : '<footer class="pie">\u00a9 Pilar Mantilla \u00b7 Pamplona, Norte de Santander</footer>');
     c.innerHTML = ''; c.appendChild(st); c.appendChild(raiz);
     if (datos && datos.getAttribute('data-titulo')) document.title = datos.getAttribute('data-titulo') + ' \u00b7 Pilar Mantilla';
     [].forEach.call(raiz.querySelectorAll('[data-widget="checklist"]'), checklist);
     [].forEach.call(raiz.querySelectorAll('[data-widget="arriendo"]'), arriendo);
     [].forEach.call(raiz.querySelectorAll('[data-widget="renta"]'), renta);
+    [].forEach.call(raiz.querySelectorAll('[data-widget="capacidad"]'), capacidad);
+    [].forEach.call(raiz.querySelectorAll('[data-pm="otro"]'), function (a) { a.addEventListener('click', function () { px('ClicOtroRecurso', { destino: a.getAttribute('data-r') }); }); });
     if (raiz.querySelector('[data-widget="perfil"]')) perfil(raiz);
     [].forEach.call(raiz.querySelectorAll('[data-pm="cta"]'), function (a) { a.addEventListener('click', function () { px('ClicListaCero'); }); });
     [].forEach.call(raiz.querySelectorAll('[data-pm="webinar"]'), function (a) { a.addEventListener('click', function () { px('ClicWebinar'); }); });

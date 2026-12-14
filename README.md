@@ -37,6 +37,6 @@ Página `pilarmantilla.com/recursos`, con el píxel, y un elemento de Código pe
 </script>
 ```
 
-Eventos del píxel (todos con el parámetro `recurso`): `VerRecurso`, `UsoRecurso`, `UsoCalculadora`, `CompletoLista`, `ClicListaCero`, `ClicWebinar`.
+Eventos del píxel (todos con el parámetro `recurso`): `VerRecurso`, `ClicOtroRecurso`, `UsoRecurso`, `UsoCalculadora`, `CompletoLista`, `ClicListaCero`, `ClicWebinar`.
 
 Vista previa: https://lanceragencia.github.io/pilar-mantilla-paginas/recursos/?r=renta
