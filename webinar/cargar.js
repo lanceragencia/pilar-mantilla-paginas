@@ -51,7 +51,10 @@
   }
 
   function contenedor() {
-    var c = document.getElementById('pm-webinar');
+    // si el código quedó pegado dos veces en GHL, se usa el primero y se esconden los demás
+    var todos = document.querySelectorAll('[id="pm-webinar"]');
+    for (var i = 1; i < todos.length; i++) { var w = todos[i].closest('.c-custom-code') || todos[i]; w.style.display = 'none'; }
+    var c = todos[0];
     if (!c) { c = document.createElement('div'); c.id = 'pm-webinar'; if (SCRIPT && SCRIPT.parentNode) SCRIPT.parentNode.insertBefore(c, SCRIPT); else document.body.appendChild(c); }
     return c;
   }
