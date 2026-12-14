@@ -11,7 +11,7 @@ Páginas de Pilar Mantilla publicadas con GitHub Pages. GoHighLevel carga cada p
 En la página de GHL (con el dominio y el píxel), un solo elemento **Código personalizado** con:
 
 ```html
-<div id="pm-webinar"><a href="https://www.pilarmantilla.co/listacero">Quiero entrar a la Lista Cero</a></div>
+<div id="pm-webinar"><a href="https://chat.whatsapp.com/D6Rj4zVjXDG5rR0eRfb199?mode=gi_t">Quiero entrar a la Lista Cero</a></div>
 <script>
 (function(){var s=document.createElement('script');s.src='https://lanceragencia.github.io/pilar-mantilla-paginas/webinar/cargar.js?v='+Date.now();document.getElementById('pm-webinar').insertAdjacentElement('afterend',s);})();
 </script>

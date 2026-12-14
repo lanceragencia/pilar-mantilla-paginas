@@ -10,7 +10,8 @@
 (function () {
   /* ======== CONFIG: cambia aquí y se aplica en toda la página ======== */
   var CONFIG = {
-    LISTA_CERO_URL: 'https://www.pilarmantilla.co/listacero',
+    // Grupo de WhatsApp de la Lista Cero
+    LISTA_CERO_URL: 'https://chat.whatsapp.com/D6Rj4zVjXDG5rR0eRfb199?mode=gi_t',
     // Link MP4 de la multimedia de GHL (o un link de YouTube mientras tanto). Vacío = recuadro de espera.
     VIDEO_URL: 'https://files.leadconnectorhq.com/file/6b1f91f691afa8343543504b/webinar-invierte-en-pamplona-retocado-final.mp4',
     // Imagen de portada del video antes de darle play (opcional).
@@ -63,6 +64,7 @@
     var u = CONFIG.LISTA_CERO_URL;
     try {
       var url = new URL(u), q = new URLSearchParams(location.search);
+      if (/whatsapp\.com$|wa\.me$/.test(url.hostname)) return u; // a WhatsApp no se le pasan UTM
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) {
         if (q.get(k) && !url.searchParams.get(k)) url.searchParams.set(k, q.get(k));
       });
