@@ -17,6 +17,8 @@ En la página de GHL (con el dominio y el píxel), un solo elemento **Código pe
 
 La sección y la fila de GHL van en "Full width", con padding 0 y fondo blanco. Si GitHub fallara, queda visible el botón de respaldo.
 
-Eventos del píxel: `ClicListaCero` (clic en cualquier botón), `PlayWebinar`, `Webinar50` y `Webinar90` (solo con el MP4, no con YouTube).
+Eventos del píxel: `ClicListaCero` (clic en cualquier botón), `PlayWebinar`, `Webinar50`, `Webinar90` y `BotonListaCero` (se habilitó el botón). Solo con el MP4, no con YouTube.
+
+Con el MP4, los botones aparecen al llegar a `BOTON_DESDE_SEG` (o 20 segundos antes del final) y el video no deja adelantar más allá de lo visto. Se apagan con `BLOQUEAR_HASTA_FINAL` y `NO_ADELANTAR` en `cargar.js`.
 
 Vista previa: https://lanceragencia.github.io/pilar-mantilla-paginas/webinar/

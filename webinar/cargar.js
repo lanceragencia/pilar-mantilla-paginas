@@ -20,10 +20,18 @@
     FOTO_PILAR: '',
     // Testimonios con permiso: { foto: 'url', frase: 'texto literal del video', nombre: 'Nombre · Proyecto' }
     TESTIMONIOS: [],
+    // El botón a la Lista Cero aparece cuando la persona llega a este punto del video.
+    // Segundos desde el inicio (ej. 510 = 8:30, cuando Pilar hace el llamado). null = 20 segundos antes del final.
+    BOTON_DESDE_SEG: null,
+    // true = los botones se esconden hasta ese punto (solo con el MP4).
+    BLOQUEAR_HASTA_FINAL: true,
+    // true = no se puede adelantar más allá de lo que ya vio (sí puede devolverse).
+    NO_ADELANTAR: true,
     // Eventos del píxel de Meta (el píxel se instala en GHL, no aquí)
     EVENTO_CLIC: 'ClicListaCero',
     EVENTO_PLAY: 'PlayWebinar',
-    EVENTO_AVANCE: { 50: 'Webinar50', 90: 'Webinar90' }
+    EVENTO_AVANCE: { 50: 'Webinar50', 90: 'Webinar90' },
+    EVENTO_DESBLOQUEO: 'BotonListaCero'
   };
   /* =================================================================== */
 
@@ -67,6 +75,20 @@
     return m ? m[1] : null;
   }
 
+  var CLAVE = 'pmw_webinar_';
+  function guardar(k, v) { try { localStorage.setItem(CLAVE + k, v); } catch (e) {} }
+  function leer(k) { try { return localStorage.getItem(CLAVE + k); } catch (e) { return null; } }
+
+  function desbloquear(raiz, animar) {
+    if (!raiz.classList.contains('bloqueado')) return;
+    raiz.classList.remove('bloqueado');
+    guardar('listo', '1');
+    if (animar) {
+      raiz.querySelectorAll('.cta-bloque').forEach(function (b) { b.classList.add('aparece'); });
+      px(CONFIG.EVENTO_DESBLOQUEO);
+    }
+  }
+
   function montarVideo(raiz) {
     var caja = raiz.querySelector('[data-pm="video"]');
     if (!caja || !CONFIG.VIDEO_URL) return;
@@ -77,19 +99,49 @@
     }
     var v = document.createElement('video');
     v.controls = true; v.playsInline = true; v.preload = 'metadata';
-    v.setAttribute('playsinline', ''); v.setAttribute('controlsList', 'nodownload');
+    v.setAttribute('playsinline', ''); v.setAttribute('controlsList', 'nodownload noplaybackrate');
+    v.disablePictureInPicture = true;
     if (CONFIG.VIDEO_POSTER) v.poster = CONFIG.VIDEO_POSTER;
     v.src = CONFIG.VIDEO_URL + (CONFIG.VIDEO_URL.indexOf('#') < 0 && !CONFIG.VIDEO_POSTER ? '#t=0.5' : '');
-    var jugo = false, hitos = {};
-    v.addEventListener('play', function () { if (!jugo) { jugo = true; px(CONFIG.EVENTO_PLAY); } });
+
+    // Pantalla final sobre el video, con el botón
+    var fin = document.createElement('div');
+    fin.className = 'fin';
+    fin.innerHTML = '<p>Ya viste la clase. Ahora da el siguiente paso.</p>' +
+      '<a class="btn" data-pm="cta" href="#">Quiero entrar a la Lista Cero</a>' +
+      '<button type="button" class="otra">Ver de nuevo</button>';
+    fin.querySelector('.otra').addEventListener('click', function () { fin.classList.remove('ver'); v.currentTime = 0; v.play(); });
+
+    // Hasta dónde ha visto (se recuerda si vuelve a entrar)
+    var maxVisto = parseFloat(leer('visto')) || 0, ultimoGuardado = 0;
+    if (CONFIG.BLOQUEAR_HASTA_FINAL && leer('listo') !== '1') raiz.classList.add('bloqueado');
+
+    function puntoBoton() {
+      if (CONFIG.BOTON_DESDE_SEG != null) return CONFIG.BOTON_DESDE_SEG;
+      return v.duration ? Math.max(0, v.duration - 20) : Infinity;
+    }
+
+    var jugo = false, hitos = {}, corrigiendo = false;
+    v.addEventListener('play', function () { fin.classList.remove('ver'); if (!jugo) { jugo = true; px(CONFIG.EVENTO_PLAY); } });
     v.addEventListener('timeupdate', function () {
       if (!v.duration) return;
+      if (!v.seeking && v.currentTime <= maxVisto + 2) maxVisto = Math.max(maxVisto, v.currentTime);
+      if (maxVisto - ultimoGuardado > 5) { ultimoGuardado = maxVisto; guardar('visto', maxVisto.toFixed(1)); }
+      if (v.currentTime >= puntoBoton()) desbloquear(raiz, true);
       var p = v.currentTime / v.duration * 100;
       Object.keys(CONFIG.EVENTO_AVANCE).forEach(function (k) {
         if (p >= +k && !hitos[k]) { hitos[k] = true; px(CONFIG.EVENTO_AVANCE[k]); }
       });
     });
-    caja.innerHTML = ''; caja.appendChild(v);
+    if (CONFIG.NO_ADELANTAR) {
+      v.addEventListener('seeking', function () {
+        if (corrigiendo) { corrigiendo = false; return; }
+        if (v.currentTime > maxVisto + 1) { corrigiendo = true; v.currentTime = maxVisto; }
+      });
+    }
+    v.addEventListener('ended', function () { desbloquear(raiz, true); fin.classList.add('ver'); });
+
+    caja.innerHTML = ''; caja.appendChild(v); caja.appendChild(fin);
   }
 
   function montarTestimonios(raiz) {
@@ -105,12 +157,12 @@
   function montar(c, html) {
     c.innerHTML = html;
     var raiz = c.querySelector('#pmw') || c;
+    montarVideo(raiz);
     var link = linkListaCero();
     raiz.querySelectorAll('[data-pm="cta"]').forEach(function (a) {
       a.href = link; a.target = '_top';
       a.addEventListener('click', function () { px(CONFIG.EVENTO_CLIC); });
     });
-    montarVideo(raiz);
     montarTestimonios(raiz);
     if (CONFIG.FOTO_PILAR) {
       var b = raiz.querySelector('[data-pm="pilar"]'), img = raiz.querySelector('[data-pm="foto"]');

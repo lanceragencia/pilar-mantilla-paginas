@@ -61,6 +61,17 @@
 #pmw .pilar p.nota{font-size:14px;color:var(--gris)}
 #pmw .pilar .firma{margin-top:16px;font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--oro)}
 #pmw .pie{padding:26px 0;text-align:center;font-size:13px;color:var(--gris);border-top:1px solid var(--linea)}
+#pmw .aviso{display:none;margin:26px auto 0;max-width:560px;align-items:center;justify-content:center;gap:10px;font-size:15px;color:#4a463e;background:var(--oroc);border:1px solid var(--oro2);border-radius:12px;padding:14px 18px}
+#pmw.bloqueado .aviso{display:flex}
+#pmw .aviso svg{flex:none}
+#pmw.bloqueado .cta-bloque{display:none}
+#pmw .cta-bloque.aparece{animation:pmwAparece .6s ease both}
+@keyframes pmwAparece{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+#pmw .fin{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:rgba(251,248,241,.94)}
+#pmw .fin.ver{display:flex;animation:pmwAparece .5s ease both}
+#pmw .fin p{font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,3vw,26px);color:var(--tinta)}
+#pmw .fin .otra{background:none;border:0;color:var(--gris);font-size:14px;text-decoration:underline;cursor:pointer}
+@media (max-width:480px){#pmw .fin .btn{width:auto;padding:14px 20px;font-size:15px}}
 @media (max-width:860px){
   #pmw .grid3,#pmw .cifras{grid-template-columns:1fr}
   #pmw .testimonios{grid-template-columns:repeat(2,1fr)}
@@ -85,6 +96,7 @@
       <h1>Antes de pagar un peso sobre planos, <em>verifica la constructora.</em></h1>
       <p class="sub">En 9 minutos te muestro los 7 filtros que aplico antes de invertir un solo peso, y lo que casi nadie en construcción te dice.</p>
       <div class="video" data-pm="video"><div class="falta">El video se carga aquí</div></div>
+      <p class="aviso" data-pm="aviso"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8913a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Mira la clase completa: al final se habilita tu acceso a la Lista Cero.</p>
       <div class="cta-bloque">
         <a class="btn" data-pm="cta" href="#">Quiero entrar a la Lista Cero
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
